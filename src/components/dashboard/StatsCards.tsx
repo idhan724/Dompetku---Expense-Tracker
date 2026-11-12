@@ -21,6 +21,7 @@ function StatsCards({ month }: { month: number }) {
       label: "TOTAL INCOME",
       amount: formatRupiah(monthlyData[month].totalIncome),
       earnedThisMonth: formatRupiah(monthlyData[month].earnedThisMonth),
+      incomeChangePct: monthlyData[month].incomeChangePct,
       icon: ArrowDown,
     },
     {
@@ -28,6 +29,7 @@ function StatsCards({ month }: { month: number }) {
       label: "TOTAL EXPENSE",
       amount: formatRupiah(monthlyData[month].totalExpenses),
       spentThisMonth: formatRupiah(monthlyData[month].spentThisMonth),
+      expenseChangePct: monthlyData[month].expenseChangePct,
       icon: ArrowUp,
     },
     {
@@ -49,10 +51,12 @@ function StatsCards({ month }: { month: number }) {
             amount,
             earnedThisMonth,
             spentThisMonth,
+            incomeChangePct,
+            expenseChangePct,
             savingRate,
             icon: Icon,
           },
-          i
+          i,
         ) => (
           <motion.div
             key={key}
@@ -66,7 +70,7 @@ function StatsCards({ month }: { month: number }) {
                 key === "income" && "border-t-income-deep",
                 key === "expense" && "border-t-expense-deep",
                 key === "balance" && "border-t-primary",
-                "border-t-5"
+                "border-t-5",
               )}
             >
               <CardContent className="space-y-7 p-5">
@@ -77,7 +81,7 @@ function StatsCards({ month }: { month: number }) {
                         "flex h-10 w-10 items-center justify-center rounded-xl",
                         key === "income" && "bg-income-light",
                         key === "expense" && "bg-expense-light",
-                        key === "balance" && "bg-muted"
+                        key === "balance" && "bg-muted",
                       )}
                     >
                       <Icon
@@ -85,7 +89,7 @@ function StatsCards({ month }: { month: number }) {
                         className={cn(
                           key === "income" && "text-income-deep",
                           key === "expense" && "text-expense-deep",
-                          key === "balance" && "text-primary"
+                          key === "balance" && "text-primary",
                         )}
                       />
                     </div>
@@ -93,21 +97,81 @@ function StatsCards({ month }: { month: number }) {
                   </div>
                   <Badge
                     className={cn(
-                      key === "expense"
-                        ? "bg-expense-light text-expense-deep"
-                        : "bg-income-light text-income-deep"
+                      // income
+                      key === "income" &&
+                        incomeChangePct !== null &&
+                        incomeChangePct > 0 &&
+                        "bg-income-light text-income-deep",
+                      key === "income" &&
+                        incomeChangePct !== null &&
+                        incomeChangePct < 0 &&
+                        "bg-expense-light text-expense-deep",
+                      key === "income" &&
+                        incomeChangePct === null &&
+                        "bg-muted text-muted-foreground",
+                      // expense
+                      key === "expense" &&
+                        expenseChangePct !== null &&
+                        expenseChangePct > 0 &&
+                        "bg-expense-light text-expense-deep",
+                      key === "expense" &&
+                        expenseChangePct !== null &&
+                        expenseChangePct < 0 &&
+                        "bg-income-light text-income-deep",
+                      key === "expense" &&
+                        expenseChangePct === null &&
+                        "bg-muted text-muted-foreground",
+                      // balance
+                      key === "balance" &&
+                        savingRate !== null &&
+                        savingRate > 20 &&
+                        "bg-income-light text-income-deep",
+                      key === "balance" &&
+                        savingRate !== null &&
+                        savingRate <= 20 &&
+                        savingRate >= 10 &&
+                        "bg-yellow-100 text-yellow-500",
+                      key === "balance" &&
+                        savingRate !== null &&
+                        savingRate < 10 &&
+                        "bg-expense-light text-expense-deep",
+                      key === "balance" &&
+                        savingRate === null &&
+                        "bg-muted text-muted-foreground",
                     )}
                   >
                     {key === "income" && (
                       <>
-                        <TrendingUp />
-                        <span>+8.4%</span>
+                        {incomeChangePct !== undefined &&
+                        incomeChangePct !== null &&
+                        incomeChangePct > 0 ? (
+                          <TrendingUp />
+                        ) : (
+                          <TrendingDown />
+                        )}
+                        <span>
+                          {incomeChangePct !== undefined &&
+                          incomeChangePct !== null
+                            ? `${incomeChangePct.toFixed(1)}%`
+                            : "N/A"}
+                        </span>
                       </>
                     )}
                     {key === "expense" && (
                       <>
-                        <TrendingDown />
-                        <span>-4.2%</span>
+                        {expenseChangePct !== undefined &&
+                        expenseChangePct !== null &&
+                        expenseChangePct > 0 ? (
+                          <TrendingUp />
+                        ) : (
+                          <TrendingDown />
+                        )}
+                        <span>
+                          {expenseChangePct !== undefined &&
+                          expenseChangePct !== null
+                            ? `${expenseChangePct.toFixed(1)}%`
+                            : "N/A"}
+                        </span>
                       </>
                     )}
                     {key === "balance" && (
@@ -121,7 +185,7 @@ function StatsCards({ month }: { month: number }) {
                 <p
                   className={cn(
                     "text-primary text-5xl font-bold md:text-[clamp(1.25rem,2vw,2.25rem)]",
-                    key === "balance" && "text-income-deep"
+                    key === "balance" && "text-income-deep",
                   )}
                 >
                   {amount}
@@ -170,7 +234,7 @@ function StatsCards({ month }: { month: number }) {
               </CardContent>
             </Card>
           </motion.div>
-        )
+        ),
       )}
     </div>
   );
