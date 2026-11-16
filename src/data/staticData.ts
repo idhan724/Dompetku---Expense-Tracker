@@ -345,7 +345,7 @@ export const monthlyData = rawMonthlyData.map((m, i) => {
     netBalance,
     savingsRatePct: Number(((netBalance / totalIncome) * 100).toFixed(1)),
     budgetCap: BUDGET_CAP,
-    budgetCapPct: Number(((totalExpenses / BUDGET_CAP) * 100).toFixed(1)),
+    budgetCapPct: Number(((spentThisMonth / BUDGET_CAP) * 100).toFixed(1)),
     inflowCount: INCOME_CATEGORIES.length,
     transactions: m.transactions.map(({ day, ...transaction }) => ({
       ...transaction,
