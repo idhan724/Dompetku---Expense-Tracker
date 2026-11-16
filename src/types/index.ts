@@ -12,18 +12,18 @@ import {
 } from "lucide-react";
 
 export const INCOME_CATEGORIES = [
-  { id: "salary", label: "Primary Salary & Staking", icon: Landmark },
-  { id: "freelance", label: "Freelance & Retainers", icon: Briefcase },
-  { id: "investment", label: "Investment Dividends", icon: TrendingUp },
+  { id: "salary", label: "Primary Salary & Staking", icon: Landmark, color: "primary" },
+  { id: "freelance", label: "Freelance & Retainers", icon: Briefcase, color: "purple-500" },
+  { id: "investment", label: "Investment Dividends", icon: TrendingUp, color: "emerald-500" },
 ] as const;
 
 export const EXPENSE_CATEGORIES = [
-  { id: "housing", label: "Housing & Rent", icon: Home },
-  { id: "groceries", label: "Groceries & Dining", icon: Utensils },
-  { id: "utilities", label: "Utilities & Bills", icon: Zap },
-  { id: "transport", label: "Transportation", icon: Car },
-  { id: "leisure", label: "Leisure & Subscriptions", icon: Tv },
-  { id: "other", label: "Other Outflows", icon: MoreHorizontal },
+  { id: "housing", label: "Housing & Rent", icon: Home, color: "primary" },
+  { id: "groceries", label: "Groceries & Dining", icon: Utensils, color: "green-500" },
+  { id: "utilities", label: "Utilities & Bills", icon: Zap, color: "yellow-500" },
+  { id: "transport", label: "Transportation", icon: Car, color: "purple-500" },
+  { id: "leisure", label: "Leisure & Subscriptions", icon: Tv, color: "indigo-500" },
+  { id: "other", label: "Other Outflows", icon: MoreHorizontal, color: "emerald-500" },
 ] as const;
 
 export type IncomeCategoryId = (typeof INCOME_CATEGORIES)[number]["id"];
@@ -65,6 +65,7 @@ export interface CategoryAmount<TId extends string = string> {
   id: TId;
   label: string;
   icon: LucideIcon;
+  color: string;
   amount: number;
   percent: number;
   isCustom?: boolean;
