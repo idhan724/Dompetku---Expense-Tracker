@@ -50,6 +50,7 @@ export interface Transaction {
   meta: string;
   amount: number;
   status: string;
+  categoryId: IncomeCategoryId | ExpenseCategoryId;
 }
 
 export interface CategoryAmount<TId extends string = string> {
