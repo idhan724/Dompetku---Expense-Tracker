@@ -7,6 +7,7 @@ import StatsCards from "@/components/dashboard/StatsCards";
 import ChartCard from "@/components/dashboard/ChartCard";
 import { monthlyData } from "@/data/staticData";
 import { isCurrentMonth } from "@/lib/month";
+import BudgetManagerCard from "@/components/dashboard/BudgetManagerCard";
 
 function Dashboard() {
   const [currentMonth, setCurrentMonth] = React.useState(
@@ -44,6 +45,7 @@ function Dashboard() {
       <StatsCards month={currentMonth} />
       <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
         <ChartCard />
+        <BudgetManagerCard month={currentMonth}/>
       </div>
     </>
   );
