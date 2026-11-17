@@ -1,4 +1,4 @@
-import type { CategoryAmount } from "@/types";
+import { EXPENSE_CATEGORIES, INCOME_CATEGORIES, type CategoryAmount } from "@/types";
 import type { LucideIcon } from "lucide-react";
 
 export function createCustomCategory(
@@ -30,4 +30,10 @@ export function buildCategoryAmounts<TId extends string>(
     amount: amounts[def.id],
     percent: Number(((amounts[def.id] / total) * 100).toFixed(1)),
   }));
+}
+
+const ALL_CATEGORIES = [...INCOME_CATEGORIES, ...EXPENSE_CATEGORIES];
+
+export function getCategory(id:string) {
+  return ALL_CATEGORIES.find((c) => c.id === id)
 }
