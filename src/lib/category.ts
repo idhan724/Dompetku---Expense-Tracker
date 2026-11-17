@@ -4,14 +4,16 @@ import type { LucideIcon } from "lucide-react";
 export function createCustomCategory(
   label: string,
   icon: LucideIcon,
-  color: string,
+  textColor: string,
+  bgColor: string,
   amount = 0
 ): CategoryAmount<string> {
   return {
     id: `custom-${label.toLowerCase().trim().replace(/\s+/g, "-")}`,
     label,
     icon,
-    color,
+    textColor,
+    bgColor,
     amount,
     percent: 0,
     isCustom: true,
@@ -19,7 +21,7 @@ export function createCustomCategory(
 }
 
 export function buildCategoryAmounts<TId extends string>(
-  defs: readonly { id: TId; label: string; icon: LucideIcon; color: string }[],
+  defs: readonly { id: TId; label: string; icon: LucideIcon; textColor:string; bgColor: string }[],
   amounts: Record<TId, number>,
   total: number
 ): CategoryAmount<TId>[] {

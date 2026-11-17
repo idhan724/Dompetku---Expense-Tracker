@@ -12,18 +12,18 @@ import {
 } from "lucide-react";
 
 export const INCOME_CATEGORIES = [
-  { id: "salary", label: "Primary Salary & Staking", icon: Landmark, color: "primary" },
-  { id: "freelance", label: "Freelance & Retainers", icon: Briefcase, color: "purple-500" },
-  { id: "investment", label: "Investment Dividends", icon: TrendingUp, color: "emerald-500" },
+  { id: "salary", label: "Primary Salary & Staking", icon: Landmark, textColor: "text-primary", bgColor: "bg-primary" },
+  { id: "freelance", label: "Freelance & Retainers", icon: Briefcase, textColor: "text-purple-500", bgColor: "bg-purple-500" },
+  { id: "investment", label: "Investment Dividends", icon: TrendingUp, textColor: "text-emerald-500", bgColor: "bg-emerald-500" },
 ] as const;
 
 export const EXPENSE_CATEGORIES = [
-  { id: "housing", label: "Housing & Rent", icon: Home, color: "primary" },
-  { id: "groceries", label: "Groceries & Dining", icon: Utensils, color: "green-500" },
-  { id: "utilities", label: "Utilities & Bills", icon: Zap, color: "yellow-500" },
-  { id: "transport", label: "Transportation", icon: Car, color: "purple-500" },
-  { id: "leisure", label: "Leisure & Subscriptions", icon: Tv, color: "indigo-500" },
-  { id: "other", label: "Other Outflows", icon: MoreHorizontal, color: "emerald-500" },
+  { id: "housing", label: "Housing & Rent", icon: Home, textColor: "text-primary", bgColor: "bg-primary" },
+  { id: "groceries", label: "Groceries & Dining", icon: Utensils, textColor: "text-green-500", bgColor: "bg-green-500"},
+  { id: "utilities", label: "Utilities & Bills", icon: Zap, textColor: "text-yellow-500", bgColor: "bg-yellow-500"},
+  { id: "transport", label: "Transportation", icon: Car, textColor: "text-purple-500", bgColor: "bg-purple-500" },
+  { id: "leisure", label: "Leisure & Subscriptions", icon: Tv, textColor: "text-indigo-500", bgColor: "bg-indigo-500"},
+  { id: "other", label: "Other Outflows", icon: MoreHorizontal, textColor: "text-emerald-500", bgColor: "bg-emerald-500"},
 ] as const;
 
 export type IncomeCategoryId = (typeof INCOME_CATEGORIES)[number]["id"];
@@ -43,15 +43,6 @@ export interface ChangeMonthProps {
   offset: number;
 }
 
-export interface CategoryAmount<TId extends string = string> {
-  id: TId;
-  label: string;
-  icon: LucideIcon;
-  amount: number;
-  percent: number;
-  isCustom?: boolean;
-}
-
 export interface Transaction {
   id: string;
   name: string;
@@ -65,7 +56,8 @@ export interface CategoryAmount<TId extends string = string> {
   id: TId;
   label: string;
   icon: LucideIcon;
-  color: string;
+  textColor: string;
+  bgColor: string;
   amount: number;
   percent: number;
   isCustom?: boolean;
