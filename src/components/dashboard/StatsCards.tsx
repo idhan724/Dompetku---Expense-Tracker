@@ -130,7 +130,7 @@ function StatsCards({ month }: { month: number }) {
                         savingRate !== null &&
                         savingRate <= 20 &&
                         savingRate >= 10 &&
-                        "bg-yellow-100 text-yellow-500",
+                        "bg-warning-light text-warning-deep",
                       key === "balance" &&
                         savingRate !== null &&
                         savingRate < 10 &&
@@ -212,19 +212,19 @@ function StatsCards({ month }: { month: number }) {
                       <span>Savings Rate: {savingRate}%</span>
                       {savingRate < 10 && (
                         <div className="text-expense-deep flex items-center gap-2">
-                          <span>Critical Zone</span>
+                          <span>Danger Zone</span>
                           <TrendingDown />
                         </div>
                       )}
                       {savingRate <= 20 && savingRate >= 10 && (
-                        <div className="flex items-center gap-2 text-yellow-500">
+                        <div className="flex items-center gap-2 text-warning-deep">
                           <span>Warning Zone</span>
                           <SquareExclamationPointIcon />
                         </div>
                       )}
                       {savingRate > 20 && (
                         <div className="text-income-deep flex items-center gap-2">
-                          <span>Optimal Zone</span>
+                          <span>Safe Zone</span>
                           <CheckCircle2 />
                         </div>
                       )}
