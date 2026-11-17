@@ -8,6 +8,7 @@ import ChartCard from "@/components/dashboard/ChartCard";
 import { monthlyData } from "@/data/staticData";
 import { isCurrentMonth } from "@/lib/month";
 import BudgetManagerCard from "@/components/dashboard/BudgetManagerCard";
+import TransactionsCard from "@/components/dashboard/TransactionsCard";
 
 function Dashboard() {
   const [currentMonth, setCurrentMonth] = React.useState(
@@ -47,6 +48,7 @@ function Dashboard() {
         <ChartCard />
         <BudgetManagerCard month={currentMonth}/>
       </div>
+      <TransactionsCard month={currentMonth}/>
     </>
   );
 }
