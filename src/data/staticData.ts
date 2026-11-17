@@ -28,6 +28,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Checking • Completed",
         amount: 48_000_000,
         status: "Direct Deposit",
+        categoryId: "freelance",
       },
       {
         id: "t2",
@@ -36,6 +37,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Housing • Auto-pay",
         amount: -21_000_000,
         status: "Wire Transfer",
+        categoryId: "housing"
       },
       {
         id: "t3",
@@ -44,6 +46,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Groceries • Card •• 4921",
         amount: -2_134_500,
         status: "Settled",
+        categoryId: "groceries"
       },
       {
         id: "t4",
@@ -52,6 +55,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Software & Tech • Card •• 8012",
         amount: -300_000,
         status: "Recurring",
+        categoryId: "leisure"
       },
     ],
   },
@@ -77,6 +81,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Checking • Completed",
         amount: 52_000_000,
         status: "Direct Deposit",
+        categoryId: "freelance",
       },
       {
         id: "t2",
@@ -85,6 +90,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Housing • Auto-pay",
         amount: -21_000_000,
         status: "Wire Transfer",
+        categoryId: "housing"
       },
       {
         id: "t3",
@@ -93,6 +99,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Groceries • Card •• 4921",
         amount: -2_200_000,
         status: "Settled",
+        categoryId: "groceries"
       },
       {
         id: "t4",
@@ -101,6 +108,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Software & Tech • Card •• 8012",
         amount: -300_000,
         status: "Recurring",
+        categoryId: "leisure"
       },
     ],
   },
@@ -126,6 +134,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Checking • Completed",
         amount: 49_500_000,
         status: "Direct Deposit",
+        categoryId: "freelance",
       },
       {
         id: "t2",
@@ -134,6 +143,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Housing • Auto-pay",
         amount: -21_000_000,
         status: "Wire Transfer",
+        categoryId: "housing"
       },
       {
         id: "t3",
@@ -142,6 +152,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Groceries • Card •• 4921",
         amount: -2_450_000,
         status: "Settled",
+        categoryId: "groceries"
       },
       {
         id: "t4",
@@ -150,6 +161,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Software & Tech • Card •• 8012",
         amount: -300_000,
         status: "Recurring",
+        categoryId: "leisure"
       },
     ],
   },
@@ -175,6 +187,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Checking • Completed",
         amount: 50_500_000,
         status: "Direct Deposit",
+        categoryId: "freelance",
       },
       {
         id: "t2",
@@ -183,6 +196,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Housing • Auto-pay",
         amount: -21_000_000,
         status: "Wire Transfer",
+        categoryId: "housing",
       },
       {
         id: "t3",
@@ -191,6 +205,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Groceries • Card •• 4921",
         amount: -2_650_000,
         status: "Settled",
+        categoryId: "groceries",
       },
       {
         id: "t4",
@@ -199,6 +214,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Software & Tech • Card •• 8012",
         amount: -300_000,
         status: "Recurring",
+        categoryId: "leisure"
       },
     ],
   },
@@ -224,6 +240,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Checking • Completed",
         amount: 54_000_000,
         status: "Direct Deposit",
+        categoryId: "freelance",
       },
       {
         id: "t2",
@@ -232,6 +249,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Housing • Auto-pay",
         amount: -21_000_000,
         status: "Wire Transfer",
+        categoryId: "housing"
       },
       {
         id: "t3",
@@ -240,6 +258,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Groceries • Card •• 4921",
         amount: -2_350_000,
         status: "Settled",
+        categoryId: "groceries"
       },
       {
         id: "t4",
@@ -248,6 +267,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Software & Tech • Card •• 8012",
         amount: -300_000,
         status: "Recurring",
+        categoryId: "leisure"
       },
     ],
   },
@@ -274,6 +294,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Checking • Completed",
         amount: 48_000_000,
         status: "Direct Deposit",
+        categoryId: "freelance"
       },
       {
         id: "t2",
@@ -282,6 +303,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Housing • Auto-pay",
         amount: -21_000_000,
         status: "Wire Transfer",
+        categoryId: "housing",
       },
       {
         id: "t3",
@@ -290,6 +312,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Groceries • Card •• 4921",
         amount: -2_134_500,
         status: "Settled",
+        categoryId: "groceries",
       },
       {
         id: "t4",
@@ -298,6 +321,7 @@ const rawMonthlyData: MonthBase[] = [
         meta: "Software & Tech • Card •• 8012",
         amount: -300_000,
         status: "Recurring",
+        categoryId: "leisure",
       },
     ],
   },
