@@ -1,5 +1,4 @@
-import { motion } from "motion/react";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { CardContent, CardHeader } from "@/components/ui/card";
 import { cn } from "cn";
 import { Badge } from "@/components/ui/badge";
 import { monthlyData } from "@/data/staticData";
@@ -10,6 +9,7 @@ import {
   ProgressValue,
 } from "@/components/ui/progress";
 import { isDangerZone, isSafeZone, isWarningZone } from "@/lib/status";
+import { MotionCard } from "@/components/motion/motion-card";
 
 function BudgetManagerCard({ month }: { month: number }) {
   const budgetCap = monthlyData[month].budgetCap;
@@ -18,12 +18,11 @@ function BudgetManagerCard({ month }: { month: number }) {
   const expenseCategories = monthlyData[month].expenseCategories;
 
   return (
-    <motion.div
+    <MotionCard
       initial={{ opacity: 0, x: 16 }}
       animate={{ opacity: 1, x: 0 }}
       className="lg:col-span-1"
     >
-      <Card>
         <CardHeader>
           <h2 className="text-lg font-bold">Budget Manager</h2>
           <div className="flex justify-between items-center mb-3">
@@ -78,7 +77,7 @@ function BudgetManagerCard({ month }: { month: number }) {
                 <span
                   className={cn(
                     isDangerZone(budgetCapPct) && "text-expense-deep",
-                    isWarningZone(budgetCapPct) && "text-warning-500",
+                    isWarningZone(budgetCapPct) && "text-warning-deep",
                     isSafeZone(budgetCapPct) && "text-income-deep",
                   )}
                 >
@@ -98,12 +97,12 @@ function BudgetManagerCard({ month }: { month: number }) {
             {expenseCategories.map((category) => (
               <div key={category.id} className="flex items-center gap-3">
                 <div className="bg-muted p-2 rounded-md">
-                  <category.icon className={`text-${category.color} h-5 w-5`} />
+                  <category.icon className={cn("h-5 w-5", category.textColor)} />
                 </div>
                 <Progress
                   value={(category.amount / budgetCap) * 100}
                   className="flex-1 justify-between"
-                  indicatorClassName={`bg-${category.color}`}
+                  indicatorClassName={category.bgColor}
                 >
                   <ProgressLabel>{category.label}</ProgressLabel>
                   <p>{formatRupiah(category.amount)}</p>
@@ -112,8 +111,7 @@ function BudgetManagerCard({ month }: { month: number }) {
             ))}
           </div>
         </CardContent>
-      </Card>
-    </motion.div>
+    </MotionCard>
   );
 }
 
