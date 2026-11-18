@@ -60,9 +60,9 @@ function StatsCards({ month }: { month: number }) {
         ) => (
           <motion.div
             key={key}
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: i * 0.08 }}
+            transition={{ delay: i * 0.25, duration: 0.8, ease: "easeOut" }}
           >
             <Card
               className={cn(

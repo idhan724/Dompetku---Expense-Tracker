@@ -10,8 +10,9 @@ import { ArrowRight } from "lucide-react";
 function TransactionsCard({ month }: { month: number }) {
   return (
     <MotionCard
-      initial={{ opacity: 0, y: -16 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
+      transition={{duration: 0.8, ease: "easeOut"}}
       className="mt-5"
     >
       <CardHeader className="flex justify-between items-center">
