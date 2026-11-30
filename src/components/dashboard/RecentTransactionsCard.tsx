@@ -7,7 +7,7 @@ import { formatRupiah } from "@/lib/currency";
 import { cn } from "cn";
 import { ArrowRight } from "lucide-react";
 
-function TransactionsCard({ month }: { month: number }) {
+function RecentTransactionsCard({ month }: { month: number }) {
   return (
     <MotionCard
       initial={{ opacity: 0, y: 16 }}
@@ -67,4 +67,4 @@ function TransactionsCard({ month }: { month: number }) {
   );
 }
 
-export default TransactionsCard;
+export default RecentTransactionsCard;
