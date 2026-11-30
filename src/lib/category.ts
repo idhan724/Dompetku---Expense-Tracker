@@ -1,4 +1,8 @@
-import { EXPENSE_CATEGORIES, INCOME_CATEGORIES, type CategoryAmount } from "@/types";
+import {
+  EXPENSE_CATEGORIES,
+  INCOME_CATEGORIES,
+  type CategoryAmount,
+} from "@/types";
 import type { LucideIcon } from "lucide-react";
 
 export function createCustomCategory(
@@ -6,7 +10,7 @@ export function createCustomCategory(
   icon: LucideIcon,
   textColor: string,
   bgColor: string,
-  amount = 0
+  amount = 0,
 ): CategoryAmount<string> {
   return {
     id: `custom-${label.toLowerCase().trim().replace(/\s+/g, "-")}`,
@@ -21,9 +25,15 @@ export function createCustomCategory(
 }
 
 export function buildCategoryAmounts<TId extends string>(
-  defs: readonly { id: TId; label: string; icon: LucideIcon; textColor:string; bgColor: string }[],
+  defs: readonly {
+    id: TId;
+    label: string;
+    icon: LucideIcon;
+    textColor: string;
+    bgColor: string;
+  }[],
   amounts: Record<TId, number>,
-  total: number
+  total: number,
 ): CategoryAmount<TId>[] {
   return defs.map((def) => ({
     ...def,
@@ -32,8 +42,11 @@ export function buildCategoryAmounts<TId extends string>(
   }));
 }
 
-const ALL_CATEGORIES = [...INCOME_CATEGORIES, ...EXPENSE_CATEGORIES];
+const ALL_CATEGORIES = [
+  ...INCOME_CATEGORIES.map((c) => ({ ...c, type: "income" as const })),
+  ...EXPENSE_CATEGORIES.map((c) => ({ ...c, type: "expense" as const })),
+];
 
-export function getCategory(id:string) {
-  return ALL_CATEGORIES.find((c) => c.id === id)
+export function getCategory(id: string) {
+  return ALL_CATEGORIES.find((c) => c.id === id);
 }
