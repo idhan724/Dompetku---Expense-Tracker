@@ -1,9 +1,50 @@
+import SearchInput from "@/components/transactions/SearchInput";
+import TransactionCards from "@/components/transactions/TransactionCards";
+import { monthlyData } from "@/data/staticData";
+import type { Transaction } from "@/types";
+import { useState } from "react";
+
 function Transactions() {
+  const [search, setSearch] = useState("");
+
+  const filtered = monthlyData
+    .flatMap((t) => t.transactions)
+    .filter((f) => f.name.toLowerCase().includes(search.trim().toLowerCase()));
+
+  const grouped = filtered.reduce<Record<string, Transaction[]>>((acc,t) => {
+    (acc[t.date] ??= []).push(t);
+    return acc;
+  }, {})
+
+  const dates = Object.keys(grouped).sort((a,b) => new Date(b).getTime() - new Date(a).getTime());
   return (
-    <div>
-      
+    <div className="space-y-3">
+      <section>
+        <h1 className="font-bold text-3xl">Transactions</h1>
+        <p className="text-muted-foreground text-sm">
+          Track, filter and manage every income and expense
+        </p>
+      </section>
+
+      <section className="bg-card flex justify-between p-3 rounded-xl">
+        <div className="flex gap-3 items-center">
+          <SearchInput
+            value={search}
+            onChange={setSearch}
+            resultCount={filtered.length}
+          />
+        </div>
+      </section>
+
+      <>
+        {dates.length === 0 ? (
+          <p>There's no transaction</p>
+        ) : (
+          <TransactionCards dates={dates} grouped={grouped}/>
+        )}
+      </>
     </div>
-  )
+  );
 }
 
-export default Transactions
+export default Transactions;
