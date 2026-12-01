@@ -1,4 +1,5 @@
 import SearchInput from "@/components/transactions/SearchInput";
+import SelectCategory from "@/components/transactions/SelectCategory";
 import TransactionCards from "@/components/transactions/TransactionCards";
 import { monthlyData } from "@/data/staticData";
 import type { Transaction } from "@/types";
@@ -6,10 +7,15 @@ import { useState } from "react";
 
 function Transactions() {
   const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("All Category");
 
   const filtered = monthlyData
     .flatMap((t) => t.transactions)
-    .filter((f) => f.name.toLowerCase().includes(search.trim().toLowerCase()));
+    .filter((f) => {
+      const nameMatch = f.name.toLowerCase().includes(search.trim().toLowerCase());
+      const categoryMatch = f.categoryId === category || category === "All Category";
+      return nameMatch && categoryMatch;
+    });
 
   const grouped = filtered.reduce<Record<string, Transaction[]>>((acc,t) => {
     (acc[t.date] ??= []).push(t);
@@ -33,6 +39,7 @@ function Transactions() {
             onChange={setSearch}
             resultCount={filtered.length}
           />
+          <SelectCategory value={category} onChange={setCategory} />
         </div>
       </section>
 
