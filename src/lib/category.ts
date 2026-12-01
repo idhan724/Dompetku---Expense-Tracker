@@ -42,7 +42,7 @@ export function buildCategoryAmounts<TId extends string>(
   }));
 }
 
-const ALL_CATEGORIES = [
+export const ALL_CATEGORIES = [
   ...INCOME_CATEGORIES.map((c) => ({ ...c, type: "income" as const })),
   ...EXPENSE_CATEGORIES.map((c) => ({ ...c, type: "expense" as const })),
 ];
