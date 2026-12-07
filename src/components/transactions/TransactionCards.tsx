@@ -4,7 +4,7 @@ import { formatRupiah } from "@/lib/currency";
 import { formatDate } from "@/lib/date";
 import { type Transaction } from "@/types";
 import { cn } from "cn";
-import { Badge } from "../ui/badge";
+import { Badge } from "@/components/ui/badge";
 
 interface TransactionCardsProps {
   dates: string[];
@@ -20,6 +20,9 @@ function TransactionCards({ dates, grouped }: TransactionCardsProps) {
           const category = getCategory(t.categoryId);
           const Icon = category?.icon;
           const isLast = i === arr.length - 1;
+          const isIncome = category?.type === "income";
+          const typeLabel = isIncome ? "Income" : "Expense";
+          const typeColor = isIncome ? "text-income-deep bg-income-light" : "text-expense-deep bg-expense-light";
 
           return (
             <CardContent key={t.id} className={cn(!isLast && "pb-5")}>
@@ -30,33 +33,39 @@ function TransactionCards({ dates, grouped }: TransactionCardsProps) {
                       <Icon className={cn("h-8 w-8", category.textColor)} />
                     )}
                   </div>
-                  <div>
-                    <div className="flex items-center gap-3">
-                      <h3 className="font-semibold text-lg">{t.name}</h3>
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-3 ">
+                      <h3 className="font-semibold text-sm md:text-base lg:text-lg max-w-[200px] sm:max-w-[400px]">
+                        {t.name}
+                      </h3>
                       <Badge
                         className={cn(
-                          category?.type === "income" && "bg-income-light text-income-deep",
-                          category?.type === "expense" && "bg-expense-light text-expense-deep"
+                          typeColor,
+                          "xl:block hidden",
                         )}
                       >
-                        {category?.type === "income" && "Income"}
-                        {category?.type === "expense" && "Expense"}
+                        {typeLabel}
                       </Badge>
-                      <Badge className={cn(category?.textColor, "bg-muted")}>
+                      <Badge
+                        className={cn(
+                          category?.textColor,
+                          "bg-muted xl:block hidden",
+                        )}
+                      >
                         {category?.label}
                       </Badge>
-                    </div>
-                    <p className="text-muted-foregroud">{t.meta}</p>
+                    </div>   
+                    <p className="text-muted-foreground text-xs md:text-base">{t.description}</p>
                   </div>
                 </div>
                 <div className="text-end">
                   <p
                     className={cn(
-                      t.amount > 0 ? "text-income-deep" : "text-expense-deep",
-                      "font-semibold text-lg",
+                      isIncome ? "text-income-deep" : "text-expense-deep",
+                      "font-semibold text-sm md:text-md lg:text-lg",
                     )}
                   >
-                    {t.amount > 0
+                    {isIncome
                       ? `+${formatRupiah(t.amount)}`
                       : formatRupiah(t.amount)}
                   </p>

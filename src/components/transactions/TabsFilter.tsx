@@ -7,8 +7,8 @@ interface TabsFilterProps {
 
 function TabsFilter({value, onChange}: TabsFilterProps) {
   return (
-    <Tabs value={value} onValueChange={onChange}>
-      <TabsList>
+    <Tabs value={value} onValueChange={onChange} className="w-full lg:w-fit max-w-xs md:max-w-none">
+      <TabsList className="grid w-full grid-cols-3">
         {["All", "Income", "Expense"].map((tab) => (
           <TabsTrigger key={tab} value={tab}>
             {tab}

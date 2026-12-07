@@ -23,7 +23,7 @@ function SelectCategory({ value, onChange }: SelectCategoryProps) {
         onChange(selected ? selected.id : "All Category");
       }}
     >
-      <SelectTrigger className="w-[120px]">
+      <SelectTrigger className="md:w-[200px] w-full">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
