@@ -42,7 +42,7 @@ function RecentTransactionsCard({ month }: { month: number }) {
                   </div>
                   <div>
                     <p className="font-semibold text-md">{t.name}</p>
-                    <p className="text-sm-text-muted-foreground">{t.date} • {t.meta}</p>
+                    <p className="text-sm-text-muted-foreground">{t.date} • {t.description}</p>
                   </div>
                 </div>
                 <div className="text-end">
