@@ -110,6 +110,7 @@ export const EXPENSE_CATEGORIES = [
     isCustom: false,
   },
 ];
+
 export interface CategoryAmount<TId extends string = string> {
   id: TId;
   label: string;
@@ -127,6 +128,30 @@ export type IncomeCategoryIdOrCustom = IncomeCategoryId | (string & {});
 export type ExpenseCategoryIdOrCustom = ExpenseCategoryId | (string & {});
 export type CategoryId = IncomeCategoryIdOrCustom | ExpenseCategoryIdOrCustom;
 
+export const categoryIcons = [
+  { id: "briefcase", Icon: Briefcase },
+  { id: "car", Icon: Car },
+  { id: "home", Icon: Home },
+  { id: "landmark", Icon: Landmark },
+  { id: "trending-up", Icon: TrendingUp },
+  { id: "tv", Icon: Tv },
+  { id: "utensils", Icon: Utensils },
+  { id: "zap", Icon: Zap },
+  { id: "more-horizontal", Icon: MoreHorizontal },
+] as const;
+
+export type CategoryIconId = (typeof categoryIcons)[number]["id"];
+
+export const categoryColors = [
+  { id: "primary", textColor: "text-primary", bgColor: "bg-primary" },
+  { id: "purple", textColor: "text-purple-500", bgColor: "bg-purple-500" },
+  { id: "green", textColor: "text-green-500", bgColor: "bg-green-500" },
+  { id: "yellow", textColor: "text-yellow-500", bgColor: "bg-yellow-500" },
+  { id: "indigo", textColor: "text-indigo-500", bgColor: "bg-indigo-500" },
+  { id: "blue", textColor: "text-emerald-500", bgColor: "bg-emerald-500" },
+] as const;
+
+export type CategoryColorId = (typeof categoryColors)[number]["id"];
 
 export function createCustomCategory(
   category: Omit<Category, "id" | "isCustom" | "shortLabel">,
