@@ -1,9 +1,118 @@
 import {
-  EXPENSE_CATEGORIES,
-  INCOME_CATEGORIES,
-  type CategoryAmount,
-} from "@/types";
-import type { LucideIcon } from "lucide-react";
+  Briefcase,
+  Car,
+  Home,
+  Landmark,
+  MoreHorizontal,
+  TrendingUp,
+  Tv,
+  Utensils,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
+export const INCOME_CATEGORIES = [
+  {
+    id: "Salary" as const,
+    label: "Primary Salary & Staking",
+    shortLabel: "Salary",
+    icon: Landmark,
+    textColor: "text-primary",
+    bgColor: "bg-primary",
+    isCustom: false,
+  },
+  {
+    id: "Freelance" as const,
+    label: "Freelance & Retainers",
+    shortLabel: "Freelance",
+    icon: Briefcase,
+    textColor: "text-purple-500",
+    bgColor: "bg-purple-500",
+    isCustom: false,
+  },
+  {
+    id: "Investment" as const,
+    label: "Investment Dividends",
+    shortLabel: "Investment",
+    icon: TrendingUp,
+    textColor: "text-emerald-500",
+    bgColor: "bg-emerald-500",
+    isCustom: false,
+  },
+];
+
+export const EXPENSE_CATEGORIES = [
+  {
+    id: "Housing" as const,
+    label: "Housing & Rent",
+    shortLabel: "Housing",
+    icon: Home,
+    textColor: "text-primary",
+    bgColor: "bg-primary",
+    isCustom: false,
+  },
+  {
+    id: "Groceries" as const,
+    label: "Groceries & Dining",
+    shortLabel: "Groceries",
+    icon: Utensils,
+    textColor: "text-green-500",
+    bgColor: "bg-green-500",
+    isCustom: false,
+  },
+  {
+    id: "Utilities" as const,
+    label: "Utilities & Bills",
+    shortLabel: "Utilities",
+    icon: Zap,
+    textColor: "text-yellow-500",
+    bgColor: "bg-yellow-500",
+    isCustom: false,
+  },
+  {
+    id: "Transport" as const,
+    label: "Transportation",
+    shortLabel: "Transportation",
+    icon: Car,
+    textColor: "text-purple-500",
+    bgColor: "bg-purple-500",
+    isCustom: false,
+  },
+  {
+    id: "Leisure" as const,
+    label: "Leisure & Subscriptions",
+    shortLabel: "Leisure",
+    icon: Tv,
+    textColor: "text-indigo-500",
+    bgColor: "bg-indigo-500",
+    isCustom: false,
+  },
+  {
+    id: "Other" as const,
+    label: "Other Outflows",
+    shortLabel: "Other",
+    icon: MoreHorizontal,
+    textColor: "text-emerald-500",
+    bgColor: "bg-emerald-500",
+    isCustom: false,
+  },
+];
+export interface CategoryAmount<TId extends string = string> {
+  id: TId;
+  label: string;
+  icon: LucideIcon;
+  textColor: string;
+  bgColor: string;
+  amount: number;
+  percent: number;
+  isCustom?: boolean;
+}
+
+export type IncomeCategoryId = (typeof INCOME_CATEGORIES)[number]["id"];
+export type ExpenseCategoryId = (typeof EXPENSE_CATEGORIES)[number]["id"];
+export type IncomeCategoryIdOrCustom = IncomeCategoryId | (string & {});
+export type ExpenseCategoryIdOrCustom = ExpenseCategoryId | (string & {});
+export type CategoryId = IncomeCategoryIdOrCustom | ExpenseCategoryIdOrCustom;
+
 
 export function createCustomCategory(
   label: string,
