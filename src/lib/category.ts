@@ -10,6 +10,20 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react";
+
+
+export interface Category {
+  id: CategoryId;
+  label: string;
+  shortLabel: string;
+  icon: LucideIcon;
+  textColor: string;
+  bgColor: string;
+  type: "income" | "expense";
+  isCustom: boolean;
+}
+
+
 export const INCOME_CATEGORIES = [
   {
     id: "Salary" as const,
@@ -115,21 +129,13 @@ export type CategoryId = IncomeCategoryIdOrCustom | ExpenseCategoryIdOrCustom;
 
 
 export function createCustomCategory(
-  label: string,
-  icon: LucideIcon,
-  textColor: string,
-  bgColor: string,
-  amount = 0,
-): CategoryAmount<string> {
+  category: Omit<Category, "id" | "isCustom" | "shortLabel">,
+): Category {
   return {
-    id: `custom-${label.toLowerCase().trim().replace(/\s+/g, "-")}`,
-    label,
-    icon,
-    textColor,
-    bgColor,
-    amount,
-    percent: 0,
+    id: `custom-${crypto.randomUUID()}`,
+    shortLabel: category.label.toLowerCase().trim().split(/\s+/)[0].replace(/^./, (char) => char.toUpperCase()),
     isCustom: true,
+    ...category
   };
 }
 
@@ -151,9 +157,9 @@ export function buildCategoryAmounts<TId extends string>(
   }));
 }
 
-export const ALL_CATEGORIES = [
-  ...INCOME_CATEGORIES.map((c) => ({ ...c, type: "income" as const })),
-  ...EXPENSE_CATEGORIES.map((c) => ({ ...c, type: "expense" as const })),
+export const ALL_CATEGORIES: Category[] = [
+  ...INCOME_CATEGORIES.map((c) => ({ ...c, type: "income" as const})),
+  ...EXPENSE_CATEGORIES.map((c) => ({ ...c, type: "expense"  as const})),
 ];
 
 export function getCategory(id: string) {
