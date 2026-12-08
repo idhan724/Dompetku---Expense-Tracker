@@ -30,6 +30,9 @@ export interface Transaction extends Omit<RawTransaction, "day"> {
   date: string;
 }
 
+export const TRANSACTIONS_TABS = ["All", "Income", "Expense"] as const;
+export type TransactionsTabs = (typeof TRANSACTIONS_TABS)[number];
+
 export interface MonthlyData {
   month: string;
   year: number;
