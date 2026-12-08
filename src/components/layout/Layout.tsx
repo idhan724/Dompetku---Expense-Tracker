@@ -2,8 +2,16 @@ import { AppSidebar } from "@/components/layout/app-sidebar";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
 import Header from "@/components/layout/Header";
 import { Outlet } from "react-router-dom";
+import { useEffect } from "react";
+import { useTransactionStore } from "@/store/transactionStore";
 
 function Layout() {
+  const fetchTransactions = useTransactionStore((s) => s.fetchTransactions);
+
+  useEffect(() => {
+    fetchTransactions();
+  }, []);
+
   return (
     <SidebarProvider>
       <AppSidebar />
