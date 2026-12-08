@@ -3,7 +3,7 @@ import SearchInput from "@/components/transactions/SearchInput";
 import SelectCategory from "@/components/transactions/SelectCategory";
 import TabsFilter from "@/components/transactions/TabsFilter";
 import TransactionCards from "@/components/transactions/TransactionCards";
-import { monthlyData } from "@/data/staticData";
+import { Skeleton } from "@/components/ui/skeleton";
 import { useTransactionStore } from "@/store/transactionStore";
 import type { Transaction } from "@/types";
 import { useMemo } from "react";
@@ -20,8 +20,8 @@ function Transactions() {
   const grouped = useMemo(() => {
     return filteredTransactions().reduce<Record<string, Transaction[]>>(
       (acc, t) => {
-    (acc[t.date] ??= []).push(t);
-    return acc;
+        (acc[t.date] ??= []).push(t);
+        return acc;
       },
       {},
     );
@@ -51,7 +51,13 @@ function Transactions() {
       </section>
 
       <>
-        {dates.length === 0 ? (
+        {isFetching ? (
+          <section className="space-y-3">
+            {[...Array(4)].map((_, i) => (
+              <Skeleton key={i} className="h-28" />
+            ))}
+          </section>
+        ) : dates.length === 0 ? (
           <p>There's no transaction</p>
         ) : (
           <TransactionCards dates={dates} grouped={grouped} />
