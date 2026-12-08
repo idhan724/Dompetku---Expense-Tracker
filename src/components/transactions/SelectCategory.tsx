@@ -5,23 +5,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { ALL_CATEGORIES, getCategory } from "@/lib/category";
-
-interface SelectCategoryProps {
-  value: string;
-  onChange: (category: string) => void;
-}
+import { ALL_CATEGORIES, type CategoryId } from "@/lib/category";
+import { useTransactionStore } from "@/store/transactionStore";
 
 
-function SelectCategory({ value, onChange }: SelectCategoryProps) {
+function SelectCategory() {
+  const filter = useTransactionStore((s) => s.filters);
+  const setFilter = useTransactionStore((s) => s.setFilter);
   return (
     <Select
-      value={value}
-      onValueChange={(c) => {
-        if (c === null) return;
-        const selected = getCategory(c);
-        onChange(selected ? selected.id : "All Category");
-      }}
+      value={filter.category}
+      onValueChange={(c) => setFilter({category: c as CategoryId})}
     >
       <SelectTrigger className="md:w-[200px] w-full">
         <SelectValue />
