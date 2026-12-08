@@ -4,35 +4,28 @@ import SelectCategory from "@/components/transactions/SelectCategory";
 import TabsFilter from "@/components/transactions/TabsFilter";
 import TransactionCards from "@/components/transactions/TransactionCards";
 import { monthlyData } from "@/data/staticData";
-import { getCategory } from "@/lib/category";
+import { useTransactionStore } from "@/store/transactionStore";
 import type { Transaction } from "@/types";
-import { useState } from "react";
+import { useMemo } from "react";
 
 function Transactions() {
-  const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("All Category");
-  const [tab, setTab] = useState("All");
+  const { transactions } = useTransactionStore();
+  const filter = useTransactionStore((s) => s.filters);
+  const isFetching = useTransactionStore((s) => s.isFetching);
 
-  const filtered = monthlyData
-    .flatMap((t) => t.transactions)
-    .filter((f) => {
-      const nameMatch = f.name
-        .toLowerCase()
-        .includes(search.trim().toLowerCase());
-      const categoryMatch =
-        f.categoryId === category || category === "All Category";
-      const categoryType = getCategory(f.categoryId)?.type;
-      const tabMatch =
-        tab === "All" ||
-        (tab === "Income" && categoryType === "income") ||
-        (tab === "Expense" && categoryType === "expense");
-      return nameMatch && categoryMatch && tabMatch;
-    });
+  const filteredTransactions = useTransactionStore(
+    (s) => s.getFilteredTransactions,
+  );
 
-  const grouped = filtered.reduce<Record<string, Transaction[]>>((acc, t) => {
+  const grouped = useMemo(() => {
+    return filteredTransactions().reduce<Record<string, Transaction[]>>(
+      (acc, t) => {
     (acc[t.date] ??= []).push(t);
     return acc;
-  }, {});
+      },
+      {},
+    );
+  }, [transactions, filter]);
 
   const dates = Object.keys(grouped).sort(
     (a, b) => new Date(b).getTime() - new Date(a).getTime(),
@@ -51,14 +44,10 @@ function Transactions() {
 
       <section className="bg-card flex flex-col lg:flex lg:flex-row justify-between p-3 rounded-xl items-center gap-3">
         <div className="flex flex-col md:flex-row gap-3 items-center">
-          <SearchInput
-            value={search}
-            onChange={setSearch}
-            resultCount={filtered.length}
-          />
-          <SelectCategory value={category} onChange={setCategory} />
+          <SearchInput />
+          <SelectCategory />
         </div>
-        <TabsFilter value={tab} onChange={setTab} />
+        <TabsFilter />
       </section>
 
       <>
