@@ -2,17 +2,18 @@ import { MotionCard } from "@/components/motion/motion-card";
 import { Button } from "@/components/ui/button";
 import { CardContent, CardHeader } from "@/components/ui/card";
 import { monthlyData } from "@/data/staticData";
-import { getCategory } from "@/lib/category";
+import { ALL_CATEGORIES, getCategory } from "@/lib/category";
 import { formatRupiah } from "@/lib/currency";
 import { cn } from "cn";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 function RecentTransactionsCard({ month }: { month: number }) {
   return (
     <MotionCard
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{duration: 0.8, ease: "easeOut"}}
+      transition={{ duration: 0.8, ease: "easeOut" }}
       className="mt-5"
     >
       <CardHeader className="flex justify-between items-center">
@@ -28,7 +29,7 @@ function RecentTransactionsCard({ month }: { month: number }) {
       </CardHeader>
       <CardContent>
         <div className="space-y-3">
-          {monthlyData[month].transactions.slice(0,3).map((t) => {
+          {monthlyData[month].transactions.slice(0, 3).map((t) => {
             const category = getCategory(t.categoryId);
             const Icon = category?.icon;
 
@@ -42,19 +43,27 @@ function RecentTransactionsCard({ month }: { month: number }) {
                   </div>
                   <div>
                     <p className="font-semibold text-md">{t.name}</p>
-                    <p className="text-sm-text-muted-foreground">{t.date} • {t.description}</p>
+                    <p className="text-sm-text-muted-foreground">
+                      {t.date} • {t.description}
+                    </p>
                   </div>
                 </div>
                 <div className="text-end">
                   <p
                     className={cn(
-                      t.amount > 0 ? "text-income-deep" : "text-expense-deep",
-                      "font-semibold text-md"
+                      ALL_CATEGORIES.some(
+                        (c) => c.type === "income" && c.id === t.categoryId,
+                      )
+                        ? "text-income-deep"
+                        : "text-expense-deep",
+                      "font-semibold text-md",
                     )}
                   >
-                    {t.amount > 0
+                    {ALL_CATEGORIES.some(
+                      (c) => c.type === "income" && c.id === t.categoryId,
+                    )
                       ? `+${formatRupiah(t.amount)}`
-                      : formatRupiah(t.amount)}
+                      : `-${formatRupiah(t.amount)}`}
                   </p>
                   <p className="text-muted-foreground text-sm">{t.status}</p>
                 </div>
