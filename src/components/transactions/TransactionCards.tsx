@@ -1,10 +1,11 @@
-import { Card, CardContent } from "@/components/ui/card";
+import { CardContent } from "@/components/ui/card";
 import { getCategory } from "@/lib/category";
 import { formatRupiah } from "@/lib/currency";
 import { formatDate } from "@/lib/date";
 import { type Transaction } from "@/types";
 import { cn } from "cn";
 import { Badge } from "@/components/ui/badge";
+import { MotionCard } from "@/components/motion/motion-card";
 
 interface TransactionCardsProps {
   dates: string[];
@@ -12,17 +13,24 @@ interface TransactionCardsProps {
 }
 
 function TransactionCards({ dates, grouped }: TransactionCardsProps) {
-  return dates.map((date) => (
+  return dates.map((date, i) => (
     <section key={date} className="space-y-3">
       <h2 className="font-bold text-xl">{formatDate(new Date(date))}</h2>
-      <Card className="divide-y">
+      <MotionCard
+        initial={{ opacity: 0, x: -16 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: i * 0.25, duration: 0.8, ease: "easeOut" }}
+        className="divide-y"
+      >
         {grouped[date].map((t, i, arr) => {
           const category = getCategory(t.categoryId);
           const Icon = category?.icon;
           const isLast = i === arr.length - 1;
           const isIncome = category?.type === "income";
           const typeLabel = isIncome ? "Income" : "Expense";
-          const typeColor = isIncome ? "text-income-deep bg-income-light" : "text-expense-deep bg-expense-light";
+          const typeColor = isIncome
+            ? "text-income-deep bg-income-light"
+            : "text-expense-deep bg-expense-light";
 
           return (
             <CardContent key={t.id} className={cn(!isLast && "pb-5")}>
@@ -38,12 +46,7 @@ function TransactionCards({ dates, grouped }: TransactionCardsProps) {
                       <h3 className="font-semibold text-sm md:text-base lg:text-lg max-w-[200px] sm:max-w-[400px]">
                         {t.name}
                       </h3>
-                      <Badge
-                        className={cn(
-                          typeColor,
-                          "xl:block hidden",
-                        )}
-                      >
+                      <Badge className={cn(typeColor, "xl:block hidden")}>
                         {typeLabel}
                       </Badge>
                       <Badge
@@ -54,8 +57,10 @@ function TransactionCards({ dates, grouped }: TransactionCardsProps) {
                       >
                         {category?.label}
                       </Badge>
-                    </div>   
-                    <p className="text-muted-foreground text-xs md:text-base">{t.description}</p>
+                    </div>
+                    <p className="text-muted-foreground text-xs md:text-base">
+                      {t.description}
+                    </p>
                   </div>
                 </div>
                 <div className="text-end">
@@ -75,7 +80,7 @@ function TransactionCards({ dates, grouped }: TransactionCardsProps) {
             </CardContent>
           );
         })}
-      </Card>
+      </MotionCard>
     </section>
   ));
 }
