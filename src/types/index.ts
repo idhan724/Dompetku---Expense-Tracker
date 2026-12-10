@@ -5,12 +5,6 @@ import type {
   IncomeCategoryIdOrCustom,
 } from "@/lib/category";
 
-export interface MonthBase {
-  income: Record<IncomeCategoryIdOrCustom, number>;
-  expense: Record<ExpenseCategoryIdOrCustom, number>;
-  transactions: RawTransaction[];
-}
-
 export interface ChangeMonthProps {
   current: number;
   offset: number;
