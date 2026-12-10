@@ -1,3 +1,4 @@
+import type { RawTransaction } from "@/types";
 import {
   Briefcase,
   Car,
@@ -11,7 +12,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-
 export interface Category {
   id: CategoryId;
   label: string;
@@ -22,7 +22,6 @@ export interface Category {
   type: "income" | "expense";
   isCustom: boolean;
 }
-
 
 export const INCOME_CATEGORIES = [
   {
@@ -158,9 +157,13 @@ export function createCustomCategory(
 ): Category {
   return {
     id: `custom-${crypto.randomUUID()}`,
-    shortLabel: category.label.toLowerCase().trim().split(/\s+/)[0].replace(/^./, (char) => char.toUpperCase()),
+    shortLabel: category.label
+      .toLowerCase()
+      .trim()
+      .split(/\s+/)[0]
+      .replace(/^./, (char) => char.toUpperCase()),
     isCustom: true,
-    ...category
+    ...category,
   };
 }
 
@@ -183,10 +186,21 @@ export function buildCategoryAmounts<TId extends string>(
 }
 
 export const ALL_CATEGORIES: Category[] = [
-  ...INCOME_CATEGORIES.map((c) => ({ ...c, type: "income" as const})),
-  ...EXPENSE_CATEGORIES.map((c) => ({ ...c, type: "expense"  as const})),
+  ...INCOME_CATEGORIES.map((c) => ({ ...c, type: "income" as const })),
+  ...EXPENSE_CATEGORIES.map((c) => ({ ...c, type: "expense" as const })),
 ];
 
 export function getCategory(id: string) {
   return ALL_CATEGORIES.find((c) => c.id === id);
 }
+
+export const groupByCategory = (transactions: RawTransaction[]) => {
+  const initial = Object.fromEntries(
+    ALL_CATEGORIES.map((c) => [c.id, 0]),
+  ) as Record<CategoryId, number>;
+
+  return transactions.reduce<Record<CategoryId, number>>((acc, t) => {
+    acc[t.categoryId] += t.amount;
+    return acc;
+  }, initial);
+};
