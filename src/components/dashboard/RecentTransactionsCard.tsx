@@ -22,7 +22,7 @@ function RecentTransactionsCard({ month }: { month: number }) {
             Latest transactions this month
           </p>
         </div>
-        <Button variant={"ghost"}>
+        <Button variant={"ghost"} render={<Link to="/transactions" />}>
           View all transactions <ArrowRight />
         </Button>
       </CardHeader>
