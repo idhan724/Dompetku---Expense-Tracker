@@ -11,6 +11,7 @@ import {
   LayoutGrid,
   Receipt,
 } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 
 function NavMain() {
   const navData = [
@@ -35,13 +36,15 @@ function NavMain() {
       url: "/analytics",
     },
   ];
+
+  const {pathname} = useLocation();
   return (
     <SidebarGroup>
       <SidebarGroupLabel>Menu</SidebarGroupLabel>
        <SidebarMenu>
       {navData.map((item) => (
         <SidebarMenuItem key={item.title}>
-          <SidebarMenuButton render={<a href={item.url} />} tooltip={item.title}>
+          <SidebarMenuButton isActive={pathname === item.url} render={<Link to={item.url} />} tooltip={item.title}>
             {item.icon && <item.icon />}
               <span>{item.title}</span>
           </SidebarMenuButton>
