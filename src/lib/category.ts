@@ -12,6 +12,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+export type typesCategory = "income" | "expense";
+
 export interface Category {
   id: CategoryId;
   label: string;
@@ -19,7 +21,7 @@ export interface Category {
   icon: LucideIcon;
   textColor: string;
   bgColor: string;
-  type: "income" | "expense";
+  type: typesCategory;
   isCustom: boolean;
 }
 
