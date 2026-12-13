@@ -15,22 +15,19 @@ import { Field, FieldGroup } from "@/components/ui/field";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import {
-  ALL_CATEGORIES,
   categoryColors,
   categoryIcons,
   createCustomCategory,
   type CategoryColorId,
   type CategoryIconId,
-  type CategoryId,
 } from "@/lib/category";
 import { cn } from "cn";
+import { useCategoryStore } from "@/store/categoryStore";
 
-interface CustomCategoryButtonProps {
-  type: string;
-  onAdd: (c: CategoryId) => void;
-}
-
-function CustomCategoryButton({ type, onAdd }: CustomCategoryButtonProps) {
+function CustomCategoryButton() {
+  const type = useCategoryStore((c) => c.types)
+  const setActiveCategory = useCategoryStore((c) => c.setActiveCategory)
+  const addCategory = useCategoryStore((c) => c.addCategory)
   const [customCategoryOpen, setCustomCategoryOpen] = useState(false);
   const [categoryIcon, setCategoryIcon] = useState<CategoryIconId>("briefcase");
   const [categoryColor, setCategoryColor] =
@@ -51,12 +48,12 @@ function CustomCategoryButton({ type, onAdd }: CustomCategoryButtonProps) {
       icon: icon.Icon,
       textColor: color.textColor,
       bgColor: color.bgColor,
-      type: type === "Expense" ? "expense" : "income",
+      type,
     });
 
-    ALL_CATEGORIES.push(newCategory);
+    addCategory(newCategory);
 
-    onAdd(newCategory.id);
+    setActiveCategory(newCategory.id);
 
     setCustomCategoryOpen(false);
   };
@@ -67,7 +64,6 @@ function CustomCategoryButton({ type, onAdd }: CustomCategoryButtonProps) {
           <Button
             variant="outline"
             className="flex items-center justify-center gap-2 rounded-lg border-2 border-slate-200 bg-slate-50 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 focus-visible:border-slate-400 focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
-            onClick={() => {}}
           >
             <Plus className="h-4 w-4" />
             Custom
