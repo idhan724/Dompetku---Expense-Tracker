@@ -72,7 +72,7 @@ function TransactionCards({ dates, grouped }: TransactionCardsProps) {
                   >
                     {isIncome
                       ? `+${formatRupiah(t.amount)}`
-                      : formatRupiah(t.amount)}
+                      : `-${formatRupiah(t.amount)}`}
                   </p>
                   <p className="text-muted-foreground text-sm">{t.status}</p>
                 </div>
