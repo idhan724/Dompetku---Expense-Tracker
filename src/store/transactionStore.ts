@@ -1,9 +1,6 @@
 import { monthlyData } from "@/data/staticData";
 import { getCategory, type CategoryId } from "@/lib/category";
-import {
-  type Transaction,
-  type TransactionsTabs,
-} from "@/types";
+import { type Transaction, type TransactionsTabs } from "@/types";
 import { create } from "zustand";
 
 interface FilterTransactions {
@@ -25,6 +22,7 @@ interface TransactionStore {
   error: string | null;
   fetchTransactions: () => Promise<void>;
   setFilter: (filter: Partial<FilterTransactions>) => void;
+  addTransaction: (t: Transaction) => void;
   getFilteredTransactions: () => Transaction[];
 }
 
@@ -37,11 +35,14 @@ export const useTransactionStore = create<TransactionStore>((set, get) => ({
   fetchTransactions: async () => {
     set({ isFetching: true, error: null });
     await new Promise((r) => setTimeout(r, 2000));
-    set({ transactions: monthlyData.flatMap((t) => t.transactions), isFetching: false });
+    set({
+      transactions: monthlyData.flatMap((t) => t.transactions),
+      isFetching: false,
+    });
   },
 
+  addTransaction: (t) => set((s) => ({ transactions: [t, ...s.transactions] })),
   setFilter: (f) => set((s) => ({ filters: { ...s.filters, ...f } })),
-
   getFilteredTransactions: () => {
     const { transactions, filters } = get();
 
