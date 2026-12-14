@@ -10,13 +10,16 @@ export interface ChangeMonthProps {
   offset: number;
 }
 
+export const PAYMENT_METHOD = ["Bank Transfer", "Card"] as const;
+export type PaymentMethod = (typeof PAYMENT_METHOD)[number];
+
 export interface RawTransaction {
   id: string;
   name: string;
   day: number;
-  description: string;
+  description?: string;
   amount: number;
-  status: string;
+  paymentMethod: PaymentMethod | "";
   categoryId: CategoryId;
 }
 

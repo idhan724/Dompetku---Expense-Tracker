@@ -74,7 +74,7 @@ function TransactionCards({ dates, grouped }: TransactionCardsProps) {
                       ? `+${formatRupiah(t.amount)}`
                       : `-${formatRupiah(t.amount)}`}
                   </p>
-                  <p className="text-muted-foreground text-sm">{t.status}</p>
+                  <p className="text-muted-foreground text-sm">{t.paymentMethod}</p>
                 </div>
               </div>
             </CardContent>
