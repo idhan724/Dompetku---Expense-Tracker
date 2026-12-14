@@ -13,7 +13,7 @@ import { useState } from "react";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "cn";
 import { Input } from "@/components/ui/input";
-import { Field, FieldGroup } from "@/components/ui/field";
+import { Field, FieldError, FieldGroup } from "@/components/ui/field";
 import { Label } from "@/components/ui/label";
 import {
   EXPENSE_CATEGORIES,
@@ -21,26 +21,69 @@ import {
   type typesCategory,
 } from "@/lib/category";
 import { Textarea } from "@/components/ui/textarea";
-import CustomCategoryButton from "./CustomCategoryButton";
+import CustomCategoryButton from "@/components/transactions/CustomCategoryButton";
 import { useCategoryStore } from "@/store/categoryStore";
 import { PAYMENT_METHOD, type PaymentMethod } from "@/types";
+import { useTransactionStore } from "@/store/transactionStore";
 
 function AddTransactionButton() {
   const [open, setOpen] = useState(false);
-  const categories = useCategoryStore((c) => c.categories)
+  const categories = useCategoryStore((c) => c.categories);
   const type = useCategoryStore((c) => c.types);
   const setType = useCategoryStore((c) => c.setType);
   const activeCategory = useCategoryStore((c) => c.activeCategory);
-  const filteredCategories = categories.filter((c) => c.type === type)
   const setActiveCategory = useCategoryStore((c) => c.setActiveCategory);
+  const filteredCategories = categories.filter((c) => c.type === type);
   const [amount, setAmount] = useState("");
   const [payment, setPayment] = useState<PaymentMethod | "">("");
+  const addTransaction = useTransactionStore((c) => c.addTransaction);
+  const [errors, setErrors] = useState<{
+    amount?: string;
+    name?: string;
+    payment?: string;
+  }>({});
 
   const selected = categories.find(
     (c) => c.id === activeCategory && c.type === type,
   );
 
   const Icon = selected?.icon;
+
+  const handleAddTransactions = (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const name = (formData.get("name") as string).trim();
+    const description = formData.get("desc") as string;
+    const value = Number(amount);
+
+    const newErrors: typeof errors = {};
+    if (!name) newErrors.name = "Transaction name is required";
+    if (!value) newErrors.amount = "Amount is required";
+    if (!payment) newErrors.payment = "Select a payment method";
+
+    setErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) return;
+
+    const now = new Date();
+
+    const newTransactions = {
+      id: crypto.randomUUID(),
+      name,
+      day: now.getDate(),
+      description,
+      amount: value,
+      paymentMethod: payment,
+      categoryId: activeCategory,
+      date: `${now.getDate()} ${now.toLocaleString("en-US", { month: "short" })} ${now.getFullYear()}`,
+    };
+
+    addTransaction(newTransactions);
+    setAmount("");
+    setPayment("");
+    handleTypeChange("expense")
+
+    setOpen(false);
+  };
 
   const handleTypeChange = (t: typesCategory) => {
     setType(t);
@@ -52,7 +95,19 @@ function AddTransactionButton() {
   const isIncome = type === "income";
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog
+      open={open}
+      onOpenChange={(o) => {
+        setOpen(o);
+
+        if (!o) {
+          setErrors({});
+          setAmount("");
+          setPayment("");
+          handleTypeChange("expense");
+        }
+      }}
+    >
       <DialogTrigger
         render={
           <Button>
@@ -61,11 +116,18 @@ function AddTransactionButton() {
           </Button>
         }
       />
-      <DialogContent showCloseButton={true} className="sm:max-w-xl">
+      <DialogContent
+        showCloseButton={true}
+        className="sm:max-w-xl max-h-[90dvh] flex flex-col"
+      >
         <DialogHeader>
           <DialogTitle>New Transaction</DialogTitle>
         </DialogHeader>
-        <div className="space-y-4">
+        <form
+          id="add-transaction-form"
+          onSubmit={handleAddTransactions}
+          className="overflow-y-auto pe-3 space-y-4"
+        >
           <Tabs value={type} onValueChange={handleTypeChange}>
             <TabsList className="grid grid-cols-2 w-full">
               {["expense", "income"].map((t) => (
@@ -93,7 +155,7 @@ function AddTransactionButton() {
             <p className="text-xs font-medium tracking-widest text-slate-500">
               ENTRY AMOUNT
             </p>
-            <label className="flex cursor-text items-center justify-center text-5xl font-bold">
+            <Label className="flex cursor-text items-center justify-center text-5xl font-bold">
               <span
                 className={isIncome ? "text-income-deep" : "text-expense-deep"}
               >
@@ -102,14 +164,23 @@ function AddTransactionButton() {
               <Input
                 type="text"
                 inputMode="numeric"
+                aria-invalid={!!errors.amount}
+                aria-describedby={errors.amount ? "amount-error" : undefined}
+                aria-label="Transaction amount"
                 autoFocus
                 value={amount}
-                onChange={(e) => setAmount(e.target.value.replace(/\D/g, ""))}
+                onChange={(e) => {
+                  setAmount(e.target.value.replace(/\D/g, ""));
+                  setErrors((p) => ({ ...p, amount: undefined }));
+                }}
                 placeholder="0"
                 style={{ width: `${(amount || "0").length}ch` }}
                 className="ml-2 h-auto min-w-0 border-0 bg-transparent p-0 text-5xl font-bold shadow-none focus-visible:ring-0 md:text-5xl placeholder:text-slate-300 text-slate-900"
               />
-            </label>
+            </Label>
+            {errors.amount && (
+              <p id="amount-error" role="alert" className="text-sm text-destructive">{errors.amount}</p>
+            )}
           </div>
           <div>
             <div className="flex justify-between">
@@ -117,8 +188,7 @@ function AddTransactionButton() {
                 Category
               </p>
               <p className="text-xs font-medium tracking-widest text-slate-500">
-                {filteredCategories.length}{" "}
-                Categories
+                {filteredCategories.length} Categories
               </p>
             </div>
             <div className="flex gap-2 bg-slate-50 rounded-lg text-sm font-medium text-slate-50 py-1 px-3 mt-1">
@@ -146,12 +216,17 @@ function AddTransactionButton() {
                 </p>
               </div>
             </div>
-            <div className="mt-2 grid grid-cols-3 gap-2">
+            <div
+              className="mt-2 grid grid-cols-3 gap-2"
+              role="group"
+              aria-label="Select Categories"
+            >
               {filteredCategories.map((c) => {
                 const isSelected = activeCategory === c.id;
                 return (
                   <Button
                     key={c.id}
+                    type="button"
                     variant="outline"
                     aria-pressed={isSelected}
                     onClick={() => setActiveCategory(c.id)}
@@ -179,17 +254,36 @@ function AddTransactionButton() {
             </div>
           </div>
           <FieldGroup>
-            <Field>
-              <Label className="text-xs font-medium tracking-widest text-slate-500">
+            <Field data-invalid={!!errors.name}>
+              <Label
+                htmlFor="name"
+                className="text-xs font-medium tracking-widest text-slate-500"
+              >
                 Transaction Name
               </Label>
-              <Input placeholder="Enter a Transaction Name" />
+              <Input
+                id="name"
+                name="name"
+                aria-invalid={!!errors.name}
+                aria-describedby={errors.name ? "name-error" : undefined}
+                placeholder="Enter a Transaction Name"
+                onChange={() => setErrors((p) => ({ ...p, name: undefined }))}
+              />
+              {errors.name && <FieldError id="name-error">{errors.name}</FieldError>}
             </Field>
             <Field>
-              <Label className="text-xs font-medium tracking-widest text-slate-500">
+              <Label
+                htmlFor="desc"
+                className="text-xs font-medium tracking-widest text-slate-500"
+              >
                 Description (Optional)
               </Label>
-              <Textarea placeholder="Enter a Description" className="h-32" />
+              <Textarea
+                id="desc"
+                name="desc"
+                placeholder="Enter a Description"
+                className="h-32"
+              />
             </Field>
           </FieldGroup>
           <div className="space-y-2">
@@ -227,10 +321,18 @@ function AddTransactionButton() {
                 );
               })}
             </div>
-        </div>
+            {errors.payment && (
+              <p id="payment-error" role="alert" className="text-sm text-destructive">
+                {errors.payment}
+              </p>
+            )}
+          </div>
+        </form>
         <DialogFooter>
           <DialogClose render={<Button variant="outline">Cancel</Button>} />
-          <Button type="submit">Add Transaction</Button>
+          <Button form="add-transaction-form" type="submit">
+            Add Transaction
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
