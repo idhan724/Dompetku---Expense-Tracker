@@ -23,6 +23,7 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import CustomCategoryButton from "./CustomCategoryButton";
 import { useCategoryStore } from "@/store/categoryStore";
+import { PAYMENT_METHOD, type PaymentMethod } from "@/types";
 
 function AddTransactionButton() {
   const [open, setOpen] = useState(false);
@@ -33,6 +34,7 @@ function AddTransactionButton() {
   const filteredCategories = categories.filter((c) => c.type === type)
   const setActiveCategory = useCategoryStore((c) => c.setActiveCategory);
   const [amount, setAmount] = useState("");
+  const [payment, setPayment] = useState<PaymentMethod | "">("");
 
   const selected = categories.find(
     (c) => c.id === activeCategory && c.type === type,
@@ -190,6 +192,41 @@ function AddTransactionButton() {
               <Textarea placeholder="Enter a Description" className="h-32" />
             </Field>
           </FieldGroup>
+          <div className="space-y-2">
+            <p className="text-xs font-medium tracking-widest text-slate-500">
+              Payment Method
+            </p>
+            <div
+              className="flex gap-3 items-center"
+              role="group"
+              aria-label="Payment Method"
+              aria-describedby={errors.payment ? "payment-error" : undefined}
+            >
+              {PAYMENT_METHOD.map((p) => {
+                const isSelected = payment === p;
+                return (
+                  <Button
+                    key={p}
+                    type="button"
+                    variant="outline"
+                    aria-pressed={isSelected}
+                    onClick={() => {
+                      setPayment(p);
+                      setErrors((prev) => ({ ...prev, payment: undefined }));
+                    }}
+                    className={cn(
+                      "flex items-center justify-center gap-2 rounded-lg border-2 border-slate-200 bg-slate-50 text-sm font-medium text-slate-700 hover:bg-slate-100 hover:text-slate-900 focus-visible:border-slate-400 focus-visible:ring-2 focus-visible:ring-slate-400 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+                      isSelected &&
+                        (isIncome
+                          ? "bg-income-light text-income-deep"
+                          : "bg-expense-light text-expense-deep"),
+                    )}
+                  >
+                    {p}
+                  </Button>
+                );
+              })}
+            </div>
         </div>
         <DialogFooter>
           <DialogClose render={<Button variant="outline">Cancel</Button>} />
