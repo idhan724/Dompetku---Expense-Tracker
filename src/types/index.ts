@@ -19,7 +19,7 @@ export interface RawTransaction {
   day: number;
   description?: string;
   amount: number;
-  paymentMethod: PaymentMethod | "";
+  paymentMethod: PaymentMethod;
   categoryId: CategoryId;
 }
 
