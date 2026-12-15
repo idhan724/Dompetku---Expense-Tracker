@@ -30,6 +30,7 @@ function Dashboard() {
 
     exportTransactionsToCsv(monthTransactions, `dompetku-${month}-${year}.csv`)
   }
+  
   return (
     <>
       <div className="flex items-center justify-between">
@@ -59,7 +60,7 @@ function Dashboard() {
         <ChartCard />
         <BudgetManagerCard month={currentMonth}/>
       </div>
-      <RecentTransactionsCard month={currentMonth}/>
+      <RecentTransactionsCard month={month}/>
     </>
   );
 }
