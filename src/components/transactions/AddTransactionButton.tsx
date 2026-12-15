@@ -62,7 +62,7 @@ function AddTransactionButton() {
     if (!payment) newErrors.payment = "Select a payment method";
 
     setErrors(newErrors);
-    if (Object.keys(newErrors).length > 0) return;
+    if (Object.keys(newErrors).length > 0 || !payment) return;
 
     const now = new Date();
 
