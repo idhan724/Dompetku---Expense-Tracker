@@ -2,20 +2,34 @@ import * as React from "react";
 import MonthSlider from "@/components/dashboard/MonthSlider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Download, Plus } from "lucide-react";
+import { Download } from "lucide-react";
 import StatsCards from "@/components/dashboard/StatsCards";
 import ChartCard from "@/components/dashboard/ChartCard";
 import { monthlyData } from "@/data/staticData";
 import { isCurrentMonth } from "@/lib/month";
 import BudgetManagerCard from "@/components/dashboard/BudgetManagerCard";
 import RecentTransactionsCard from "@/components/dashboard/RecentTransactionsCard";
+import { exportTransactionsToCsv } from "@/lib/exportCsv";
+import AddTransactionButton from "@/components/transactions/AddTransactionButton";
+import { useTransactionStore } from "@/store/transactionStore";
 
 function Dashboard() {
   const [currentMonth, setCurrentMonth] = React.useState(
     monthlyData.length - 1
   );
 
-  const { year } = monthlyData[currentMonth];
+  const { year, month} = monthlyData[currentMonth];
+
+  const allTransactions = useTransactionStore((t) => t.transactions)
+
+  const handleExport = () => {
+    const monthTransactions = allTransactions.filter((t) => {
+      const [, m, y] = t.date.split(" ");
+      return m === month && Number(y) === year
+    })
+
+    exportTransactionsToCsv(monthTransactions, `dompetku-${month}-${year}.csv`)
+  }
   return (
     <>
       <div className="flex items-center justify-between">
@@ -33,14 +47,11 @@ function Dashboard() {
           </div>
         </div>
         <div className="flex flex-col items-center gap-2 lg:flex-row">
-          <Button variant="secondary" className="w-full lg:w-auto">
+          <Button variant="secondary" className="w-full lg:w-auto" onClick={handleExport}>
             <Download />
             Export CSV
           </Button>
-          <Button className="w-full lg:w-auto">
-            <Plus />
-            Add Transaction
-          </Button>
+          <AddTransactionButton />
         </div>
       </div>
       <StatsCards month={currentMonth} />
