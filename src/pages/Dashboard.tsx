@@ -12,11 +12,12 @@ import RecentTransactionsCard from "@/components/dashboard/RecentTransactionsCar
 import { exportTransactionsToCsv } from "@/lib/exportCsv";
 import AddTransactionButton from "@/components/transactions/AddTransactionButton";
 import { useTransactionStore } from "@/store/transactionStore";
+import { useMonthStore } from "@/store/monthStore";
 
 function Dashboard() {
-  const [currentMonth, setCurrentMonth] = React.useState(
-    monthlyData.length - 1
-  );
+  const currentMonth = useMonthStore((m) => m.currentMonth)
+
+  const setCurrentMonth = useMonthStore((m) => m.setCurrentMonth)
 
   const { year, month} = monthlyData[currentMonth];
 
