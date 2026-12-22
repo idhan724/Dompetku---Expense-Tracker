@@ -1,5 +1,5 @@
 import * as React from "react";
-import MonthSlider from "@/components/dashboard/MonthSlider";
+import MonthSlider from "@/components/shared/MonthSlider";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Download } from "lucide-react";
@@ -10,7 +10,7 @@ import { isCurrentMonth } from "@/lib/month";
 import BudgetManagerCard from "@/components/dashboard/BudgetManagerCard";
 import RecentTransactionsCard from "@/components/dashboard/RecentTransactionsCard";
 import { exportTransactionsToCsv } from "@/lib/exportCsv";
-import AddTransactionButton from "@/components/transactions/AddTransactionButton";
+import AddTransactionButton from "@/components/shared/AddTransactionButton";
 import { useTransactionStore } from "@/store/transactionStore";
 import { useMonthStore } from "@/store/monthStore";
 

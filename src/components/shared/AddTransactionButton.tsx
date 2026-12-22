@@ -18,19 +18,17 @@ import { Label } from "@/components/ui/label";
 import {
   EXPENSE_CATEGORIES,
   INCOME_CATEGORIES,
-  type typesCategory,
 } from "@/lib/category";
 import { Textarea } from "@/components/ui/textarea";
 import CustomCategoryButton from "@/components/transactions/CustomCategoryButton";
 import { useCategoryStore } from "@/store/categoryStore";
-import { PAYMENT_METHOD, type PaymentMethod } from "@/types";
+import { PAYMENT_METHOD, type PaymentMethod, type TransactionsType } from "@/types";
 import { useTransactionStore } from "@/store/transactionStore";
 
 function AddTransactionButton() {
   const [open, setOpen] = useState(false);
+  const [type, setType] = useState<TransactionsType>("expense");
   const categories = useCategoryStore((c) => c.categories);
-  const type = useCategoryStore((c) => c.types);
-  const setType = useCategoryStore((c) => c.setType);
   const activeCategory = useCategoryStore((c) => c.activeCategory);
   const setActiveCategory = useCategoryStore((c) => c.setActiveCategory);
   const filteredCategories = categories.filter((c) => c.type === type);
@@ -85,7 +83,7 @@ function AddTransactionButton() {
     setOpen(false);
   };
 
-  const handleTypeChange = (t: typesCategory) => {
+  const handleTypeChange = (t: TransactionsType) => {
     setType(t);
     setActiveCategory(
       t === "income" ? INCOME_CATEGORIES[0].id : EXPENSE_CATEGORIES[0].id,

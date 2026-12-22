@@ -1,4 +1,4 @@
-import AddTransactionButton from "@/components/transactions/AddTransactionButton";
+import AddTransactionButton from "@/components/shared/AddTransactionButton";
 import SearchInput from "@/components/transactions/SearchInput";
 import SelectCategory from "@/components/transactions/SelectCategory";
 import TabsFilter from "@/components/shared/TabsFilter";
