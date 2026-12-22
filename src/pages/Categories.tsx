@@ -1,5 +1,5 @@
 import StatsCategoriesCards from "@/components/categories/StatsCategoriesCards";
-import MonthSlider from "@/components/dashboard/MonthSlider";
+import MonthSlider from "@/components/shared/MonthSlider";
 import { useMonthStore } from "@/store/monthStore";
 
 function Categories() {
