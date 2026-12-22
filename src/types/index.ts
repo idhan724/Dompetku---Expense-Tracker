@@ -27,8 +27,9 @@ export interface Transaction extends Omit<RawTransaction, "day"> {
   date: string;
 }
 
-export const TRANSACTIONS_TABS = ["All", "Income", "Expense"] as const;
-export type TransactionsTabs = (typeof TRANSACTIONS_TABS)[number];
+export const TABS_FILTER = ["all", "income", "expense"] as const
+export type TabFilter = (typeof TABS_FILTER)[number];
+export type TransactionsType = Exclude<TabFilter, "all">
 
 export interface MonthlyData {
   month: string;
