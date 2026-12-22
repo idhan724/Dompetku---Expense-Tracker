@@ -1,4 +1,4 @@
-import type { RawTransaction } from "@/types";
+import type { RawTransaction, TransactionsType } from "@/types";
 import {
   Briefcase,
   Car,
@@ -12,7 +12,6 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-export type typesCategory = "income" | "expense";
 
 export interface Category {
   id: CategoryId;
@@ -21,7 +20,7 @@ export interface Category {
   icon: LucideIcon;
   textColor: string;
   bgColor: string;
-  type: typesCategory;
+  type: TransactionsType;
   isCustom: boolean;
 }
 
