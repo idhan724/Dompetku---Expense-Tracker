@@ -1,7 +1,7 @@
 import AddTransactionButton from "@/components/transactions/AddTransactionButton";
 import SearchInput from "@/components/transactions/SearchInput";
 import SelectCategory from "@/components/transactions/SelectCategory";
-import TabsFilter from "@/components/transactions/TabsFilter";
+import TabsFilter from "@/components/shared/TabsFilter";
 import TransactionCards from "@/components/transactions/TransactionCards";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useTransactionStore } from "@/store/transactionStore";
@@ -10,8 +10,9 @@ import { useMemo } from "react";
 
 function Transactions() {
   const { transactions } = useTransactionStore();
-  const filter = useTransactionStore((s) => s.filters);
-  const isFetching = useTransactionStore((s) => s.isFetching);
+  const filter = useTransactionStore((t) => t.filters);
+  const setFilter = useTransactionStore((t) => t.setFilter)
+  const isFetching = useTransactionStore((t) => t.isFetching);
 
   const filteredTransactions = useTransactionStore(
     (s) => s.getFilteredTransactions,
@@ -47,7 +48,7 @@ function Transactions() {
           <SearchInput />
           <SelectCategory />
         </div>
-        <TabsFilter />
+        <TabsFilter value={filter.tab} onChange={(tab) => setFilter({tab})}/>
       </section>
 
       <>
