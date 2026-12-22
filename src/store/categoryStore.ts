@@ -3,14 +3,14 @@ import {
   EXPENSE_CATEGORIES,
   type Category,
   type CategoryId,
-  type typesCategory,
 } from "@/lib/category";
+import type { TabFilter } from "@/types";
 import { create } from "zustand";
 
 interface CategoryStore {
   categories: Category[];
-  types: typesCategory;
-  setType: (t: typesCategory) => void;
+  tab: TabFilter;
+  setTab: (t: TabFilter) => void;
   addCategory: (c: Category) => void;
   activeCategory: CategoryId;
   setActiveCategory: (c: CategoryId) => void;
@@ -18,9 +18,9 @@ interface CategoryStore {
 
 export const useCategoryStore = create<CategoryStore>((set) => ({
   categories: ALL_CATEGORIES,
-  types: "expense",
-  setType: (t) => {
-    set({ types: t });
+  tab: "expense",
+  setTab: (t) => {
+    set({ tab: t });
   },
   addCategory: (c) => {
     set((s) => ({ categories: [...s.categories, c] }));

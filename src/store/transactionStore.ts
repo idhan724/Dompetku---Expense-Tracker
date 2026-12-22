@@ -1,17 +1,17 @@
 import { monthlyData } from "@/data/staticData";
 import { getCategory, type CategoryId } from "@/lib/category";
-import { type Transaction, type TransactionsTabs } from "@/types";
+import { type Transaction, type TabFilter } from "@/types";
 import { create } from "zustand";
 
 interface FilterTransactions {
   search: string;
-  tabs: TransactionsTabs;
+  tab: TabFilter;
   category: CategoryId;
 }
 
 const defaultFilterTransactions: FilterTransactions = {
   search: "",
-  tabs: "All",
+  tab: "all",
   category: "All Category",
 };
 
@@ -50,9 +50,9 @@ export const useTransactionStore = create<TransactionStore>((set, get) => ({
       if (!t.name.toLowerCase().includes(filters.search.trim().toLowerCase()))
         return false;
 
-      if (filters.tabs !== "All") {
+      if (filters.tab !== "all") {
         const categoryType = getCategory(t.categoryId)?.type;
-        if (categoryType !== filters.tabs.toLowerCase()) return false;
+        if (categoryType !== filters.tab.toLowerCase()) return false;
       }
 
       if (
