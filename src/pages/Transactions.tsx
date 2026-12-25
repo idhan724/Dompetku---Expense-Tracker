@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useTransactionStore } from "@/store/transactionStore";
 import type { Transaction } from "@/types";
 import { useMemo } from "react";
+import EmptyTransactionsState from "@/components/shared/EmptyTransactionsState";
 
 function Transactions() {
   const { transactions } = useTransactionStore();
@@ -59,7 +60,7 @@ function Transactions() {
             ))}
           </section>
         ) : dates.length === 0 ? (
-          <p>There's no transaction</p>
+          <EmptyTransactionsState />
         ) : (
           <TransactionCards dates={dates} grouped={grouped} />
         )}

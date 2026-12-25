@@ -1,5 +1,6 @@
 import CategoriesCards from "@/components/categories/CategoriesCards";
 import StatsCategoriesCards from "@/components/categories/StatsCategoriesCards";
+import EmptyTransactionsState from "@/components/shared/EmptyTransactionsState";
 import MonthSlider from "@/components/shared/MonthSlider";
 import TabsFilter from "@/components/shared/TabsFilter";
 import { monthlyData } from "@/data/staticData";
@@ -44,7 +45,12 @@ function Categories() {
       <StatsCategoriesCards />
 
       <TabsFilter value={tab} onChange={setTab}/>
-      <CategoriesCards filteredCategories={filteredCategories}/>
+      {filteredCategories.length === 0 ? (
+        <EmptyTransactionsState />
+      ) : (
+         <CategoriesCards filteredCategories={filteredCategories}/>
+      )}
+     
     </div>
   );
 }
