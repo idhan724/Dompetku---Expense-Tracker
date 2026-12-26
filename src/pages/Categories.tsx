@@ -3,6 +3,7 @@ import StatsCategoriesCards from "@/components/categories/StatsCategoriesCards";
 import EmptyTransactionsState from "@/components/shared/EmptyTransactionsState";
 import MonthSlider from "@/components/shared/MonthSlider";
 import TabsFilter from "@/components/shared/TabsFilter";
+import { Skeleton } from "@/components/ui/skeleton";
 import { monthlyData } from "@/data/staticData";
 import { useCategoryStore } from "@/store/categoryStore";
 import { useMonthStore } from "@/store/monthStore";
@@ -11,9 +12,10 @@ import { useTransactionStore } from "@/store/transactionStore";
 function Categories() {
   const currentMonth = useMonthStore((m) => m.currentMonth);
   const tab = useCategoryStore((c) => c.tab);
-  const setTab = useCategoryStore((c) => c.setTab)
+  const setTab = useCategoryStore((c) => c.setTab);
   const categories = useCategoryStore((c) => c.categories);
   const transactions = useTransactionStore((t) => t.transactions);
+  const isFetching = useTransactionStore((t) => t.isFetching);
 
   const selected = monthlyData[currentMonth];
 
@@ -42,15 +44,24 @@ function Categories() {
         <MonthSlider value={currentMonth} onChange={setCurrentMonth} />
       </div>
 
-      <StatsCategoriesCards />
+      {isFetching ? (
+        <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
+          {[...Array(4)].map((_, i) => (
+            <Skeleton key={i} className="h-[188px]" />
+          ))}
+        </div>
+      ) : (
+        <StatsCategoriesCards />
+      )}
 
-      <TabsFilter value={tab} onChange={setTab}/>
-      {filteredCategories.length === 0 ? (
+      <TabsFilter value={tab} onChange={setTab} />
+      {isFetching ? (
+        [...Array(4)].map((_, i) => <Skeleton key={i} className="h-[104px]" />)
+      ) : filteredCategories.length === 0 ? (
         <EmptyTransactionsState />
       ) : (
-         <CategoriesCards filteredCategories={filteredCategories}/>
+        <CategoriesCards filteredCategories={filteredCategories} />
       )}
-     
     </div>
   );
 }
