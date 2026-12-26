@@ -12,7 +12,7 @@ import EmptyTransactionsState from "@/components/shared/EmptyTransactionsState";
 function Transactions() {
   const { transactions } = useTransactionStore();
   const filter = useTransactionStore((t) => t.filters);
-  const setFilter = useTransactionStore((t) => t.setFilter)
+  const setFilter = useTransactionStore((t) => t.setFilter);
   const isFetching = useTransactionStore((t) => t.isFetching);
 
   const filteredTransactions = useTransactionStore(
@@ -49,16 +49,12 @@ function Transactions() {
           <SearchInput />
           <SelectCategory />
         </div>
-        <TabsFilter value={filter.tab} onChange={(tab) => setFilter({tab})}/>
+        <TabsFilter value={filter.tab} onChange={(tab) => setFilter({ tab })} />
       </section>
 
       <>
         {isFetching ? (
-          <section className="space-y-3">
-            {[...Array(4)].map((_, i) => (
-              <Skeleton key={i} className="h-28" />
-            ))}
-          </section>
+          [...Array(4)].map((_, i) => <Skeleton key={i} className="h-[84px]" />)
         ) : dates.length === 0 ? (
           <EmptyTransactionsState />
         ) : (
