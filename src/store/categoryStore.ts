@@ -18,7 +18,7 @@ interface CategoryStore {
 
 export const useCategoryStore = create<CategoryStore>((set) => ({
   categories: ALL_CATEGORIES,
-  tab: "expense",
+  tab: "all",
   setTab: (t) => {
     set({ tab: t });
   },
